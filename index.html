@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Коаліція Укриттів</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <link rel="stylesheet" href="style.css?v=7" />
+</head>
+<body>
+  <nav class="nav">
+    <div class="nav-links">
+      <img src="assets/coalition-logo.png" alt="logo" class="nav-coalition-logo" />
+      <span class="nav-brand" data-i18n="brand">Коаліція Укриттів</span>
+      <div class="nav-dd-wrap" id="memo-wrap">
+        <button class="nav-a nav-dd-btn" id="memo-btn" data-i18n="nav_memo">Меморандум ▾</button>
+        <div class="nav-dropdown" id="memo-menu">
+          <a class="dd-item" data-i18n="dd_memo_ua" aria-disabled="true" tabindex="-1" target="_blank" rel="noopener noreferrer">Меморандум (УКР)</a>
+          <a class="dd-item" data-i18n="dd_memo_en" aria-disabled="true" tabindex="-1" target="_blank" rel="noopener noreferrer">Memorandum (ENG)</a>
+        </div>
+      </div>
+      <div class="nav-dd-wrap" id="docs-wrap">
+        <button class="nav-a nav-dd-btn" id="docs-btn" data-i18n="nav_docs">Документи ▾</button>
+        <div class="nav-dropdown" id="docs-menu">
+          <div class="dd-sub-wrap">
+            <a class="dd-item dd-has-sub" href="#"><span data-i18n="dd_gen">Загальна інформація</span> <span class="dd-arrow">&#9658;</span></a>
+            <div class="dd-submenu">
+              <a class="dd-item" data-i18n="dd_gen_ua" aria-disabled="true" tabindex="-1" target="_blank" rel="noopener noreferrer">Загальна інформація (УКР)</a>
+              <a class="dd-item" data-i18n="dd_gen_en" aria-disabled="true" tabindex="-1" target="_blank" rel="noopener noreferrer">General information (ENG)</a>
+            </div>
+          </div>
+          <div class="dd-sub-wrap">
+            <a class="dd-item dd-has-sub" href="#"><span data-i18n="dd_algo">Алгоритми опрацювання проєктів</span> <span class="dd-arrow">&#9658;</span></a>
+            <div class="dd-submenu">
+              <a class="dd-item" data-i18n="dd_algo_ua" aria-disabled="true" tabindex="-1" target="_blank" rel="noopener noreferrer">Алгоритми (УКР)</a>
+              <a class="dd-item" data-i18n="dd_algo_en" aria-disabled="true" tabindex="-1" target="_blank" rel="noopener noreferrer">Algorithms (ENG)</a>
+            </div>
+          </div>
+          <div class="dd-item dd-muted" data-i18n="dd_protocols">протоколи</div>
+          <div class="dd-sub-wrap">
+            <button class="dd-item dd-has-sub" type="button" aria-controls="gb-docs-menu"><span data-i18n="dd_gb">Керівна рада</span> <span class="dd-arrow" aria-hidden="true">&#9658;</span></button>
+            <div class="dd-submenu protocol-submenu" id="gb-docs-menu"></div>
+          </div>
+          <div class="dd-sub-wrap">
+            <button class="dd-item dd-has-sub" type="button" aria-controls="sg-docs-menu"><span data-i18n="dd_sg">Наглядова група</span> <span class="dd-arrow" aria-hidden="true">&#9658;</span></button>
+            <div class="dd-submenu protocol-submenu" id="sg-docs-menu"></div>
+          </div>
+          <div class="dd-sub-wrap">
+            <button class="dd-item dd-has-sub" type="button" aria-controls="psg-docs-menu"><span data-i18n="dd_psg">Група з відбору проєктів</span> <span class="dd-arrow" aria-hidden="true">&#9658;</span></button>
+            <div class="dd-submenu protocol-submenu" id="psg-docs-menu"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="nav-right">
+      <button class="lang-btn" id="lang-toggle">Ukr/En</button>
+    </div>
+  </nav>
+  <div class="grid">
+    <div class="col col-l">
+      <div class="map-frame">
+        <div id="map"></div>
+        <div id="map-legend" class="map-legend"></div>
+      </div>
+      <p id="map-location-note" class="map-location-note">Розташування укриттів на карті є орієнтовним. Це зроблено з міркувань безпеки.</p>
+      <section class="mfoot" aria-labelledby="map-settings-title">
+        <div class="mfoot-top">
+          <h2 class="card-ttl" id="map-settings-title" data-i18n="map_settings">Налаштування карти</h2>
+          <span class="mfoot-cnt" id="obj-total" aria-live="polite"></span>
+        </div>
+        <div id="map-layers" class="map-layers"></div>
+        <div class="country-settings">
+          <h3 data-i18n="countries">Країни та організації</h3>
+          <div id="map-countries" class="map-countries"></div>
+        </div>
+        <div id="map-filters" class="mfilters"></div>
+        <p class="data-status" id="map-status" role="status" hidden></p>
+      </section>
+    </div>
+    <div class="col col-r">
+      <div class="card members-card">
+        <div class="row-sb mb8">
+          <span class="card-ttl" id="members-title" data-i18n="members_title">Члени Коаліції:</span>
+          <span class="grey"><span data-i18n="total">Всього:</span> <b id="mem-cnt">—</b></span>
+        </div>
+        <div class="flags" id="flags-row" role="region" aria-labelledby="members-title" tabindex="0"><span class="ph">—</span></div>
+      </div>
+      <section class="card summary-card" id="project-summary" aria-label="Підсумки проєктів"></section>
+      <div class="card">
+        <div class="card-ttl mb8" id="news-title" data-i18n="news_title">Основні події Коаліції</div>
+        <div class="news" id="news" role="region" aria-labelledby="news-title" tabindex="0"></div>
+      </div>
+    </div>
+  </div>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js"></script>
+  <script src="assets/data/dashboard.js?v=3"></script>
+  <script src="app.js?v=11"></script>
+</body>
+</html>
