@@ -1,0 +1,14 @@
+[
+  { "country": "Австрія",     "countryEn": "Austria",      "code": "at", "flag": "assets/flags/at.png" },
+  { "country": "Бельгія",     "countryEn": "Belgium",      "code": "be", "flag": "assets/flags/be.png" },
+  { "country": "Чехія",       "countryEn": "Czechia",      "code": "cz", "flag": "assets/flags/cz.png" },
+  { "country": "Фінляндія",   "countryEn": "Finland",      "code": "fi", "flag": "assets/flags/fi.png" },
+  { "country": "Греція",      "countryEn": "Greece",       "code": "gr", "flag": "assets/flags/gr.png" },
+  { "country": "Ірландія",    "countryEn": "Ireland",      "code": "ie", "flag": "assets/flags/ie.png" },
+  { "country": "Литва",       "countryEn": "Lithuania",    "code": "lt", "flag": "assets/flags/lt.png" },
+  { "country": "Словаччина",  "countryEn": "Slovakia",     "code": "sk", "flag": "assets/flags/sk.png" },
+  { "country": "Швеція",      "countryEn": "Sweden",       "code": "se", "flag": "assets/flags/se.png" },
+  { "country": "Швейцарія",   "countryEn": "Switzerland",  "code": "ch", "flag": "assets/flags/ch.png" },
+  { "country": "Україна",     "countryEn": "Ukraine",      "code": "ua", "flag": "assets/flags/ua.png" },
+  { "country": "Латвія",      "countryEn": "Latvia",       "code": "lv", "flag": "assets/flags/lv.png" }
+]
